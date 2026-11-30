@@ -1,0 +1,263 @@
+/* =========================================
+   1. CONFIGURACIÓN GENERAL Y ESTILO NAVIDEÑO
+   ========================================= */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: #fdf6f0; /* Fondo crema cálido tipo nieve suave */
+    color: #1e293b;
+}
+
+/* =========================================
+   2. ESTRUCTURA PRINCIPAL (.padre)
+   C1: Títulos | C2: Menú | C3: Contenido
+   C4: Redes    | C5: Footer
+   ========================================= */
+.padre {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px; /* C3 flexible, C4 lateral */
+    grid-template-areas:
+        "c1 c1"
+        "c2 c2"
+        "c3 c4"
+        "c5 c5";
+    gap: 14px;
+    padding: 16px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   3. SECCIONES PRINCIPALES (C1 a C5)
+   ========================================= */
+
+/* C1: Encabezado / Títulos navideños */
+.titulos {
+    grid-area: c1;
+    background: linear-gradient(135deg, #991b1b, #b91c1c, #14532d);
+    color: #fffbeb;
+    padding: 16px 22px;
+    border-radius: 14px;
+    border: 3px solid #eab308; /* Detalle dorado navideño */
+    box-shadow: 0 6px 16px rgba(153, 27, 27, 0.18);
+}
+
+.titulos h2 {
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+/* C2: Barra de menú */
+.menu {
+    grid-area: c2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    background-color: #14532d; /* Verde pino */
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 2px solid #eab308;
+}
+
+.menu button {
+    background-color: #b91c1c; /* Rojo navideño */
+    color: #fffbeb;
+    border: 2px solid #facc15;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.menu button:hover {
+    background-color: #991b1b;
+    transform: translateY(-1px);
+}
+
+/* C3: Área principal de contenido */
+.contenido {
+    grid-area: c3;
+    border: 5px solid #991b1b; /* Borde rojo navideño (mantiene grosor de 5px) */
+    background-color: #ffffff;
+    border-radius: 14px;
+    padding: 18px;
+    min-width: 0;
+    box-shadow: 0 4px 12px rgba(20, 83, 45, 0.08);
+}
+
+/* C4: Barra lateral de redes sociales */
+.redes {
+    grid-area: c4;
+    border: 5px solid #14532d; /* Borde verde navideño (mantiene grosor de 5px) */
+    background-color: #fffbeb;
+    border-radius: 14px;
+    padding: 16px;
+    min-width: 0;
+    align-self: start;
+}
+
+.redes h4 {
+    margin-top: 0;
+    color: #991b1b;
+    border-bottom: 2px solid #eab308;
+    padding-bottom: 8px;
+}
+
+/* C5: Pie de página */
+.footer {
+    grid-area: c5;
+    border: 5px solid #eab308; /* Borde dorado navideño (mantiene grosor de 5px) */
+    background-color: #14532d;
+    color: #fffbeb;
+    border-radius: 12px;
+    padding: 12px 18px;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* =========================================
+   4. PÁGINA 1: GRILLA DE TARJETAS (.Tarjetas)
+   ========================================= */
+.Tarjetas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto 220px;
+    grid-template-areas:
+        "t1 t2"
+        "t3 t4"
+        "t5 t6";
+    gap: 12px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Títulos y descripciones (t1 a t4) */
+.t1, .t2, .t3, .t4 {
+    min-width: 0;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background-color: #fef2f2;
+    border: 2px solid #fca5a5;
+    color: #1e293b;
+}
+
+.t1, .t2 {
+    font-weight: 700;
+    color: #991b1b;
+    background-color: #fefce8;
+    border-color: #eab308;
+}
+
+.t1 { grid-area: t1; }
+.t2 { grid-area: t2; }
+.t3 { grid-area: t3; }
+.t4 { grid-area: t4; }
+
+/* Cajas de imagen (t5 y t6) */
+.t5,
+.t6 {
+    min-width: 0;
+    height: 220px;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 3px solid #14532d;
+}
+
+.t5 { grid-area: t5; }
+.t6 { grid-area: t6; }
+
+.t5 img,
+.t6 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* =========================================
+   5. PÁGINA 2: CARRUSEL BOOTSTRAP
+   ========================================= */
+/* Evita que cualquier cosa se salga del carrusel y de su contenedor */
+#carouselMultiple,
+#carouselMultiple .carousel-inner,
+#carouselMultiple .carousel-item {
+    max-width: 100%;
+    overflow: hidden;
+}
+
+/* Mismo alto para todas las imágenes sin deformarlas */
+#carouselMultiple .carousel-item img {
+    width: 100%;
+    height: 260px; /* ajusta este alto según tu diseño */
+    object-fit: cover; /* recorta suavemente lo que sobra manteniendo proporción */
+    display: block;
+    border: 3px solid #eab308;
+}
+
+/* =========================================
+   6. PÁGINA 3: GRILLA DE 6 IMÁGENES (.grilla-seis)
+   ========================================= */
+.grilla-seis {
+    width: 900px;
+    max-width: 100%;
+    height: 500px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    grid-template-areas:
+        "i1 i2 i3"
+        "i4 i5 i6";
+    gap: 8px; /* opcional: separa las imágenes */
+    padding: 8px;
+    background-color: #fef2f2;
+    border: 2px solid #dc2626;
+    border-radius: 12px;
+    overflow: hidden; /* asegura que nada se salga del padre */
+}
+
+.grilla-seis img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 8px;
+}
+
+.img1 { grid-area: i1; }
+.img2 { grid-area: i2; }
+.img3 { grid-area: i3; }
+.img4 { grid-area: i4; }
+.img5 { grid-area: i5; }
+.img6 { grid-area: i6; }
+
+/* =========================================
+   7. CAJAS AUXILIARES (PÁGINAS 4, 5 Y REDES)
+   ========================================= */
+.caja {
+    background-color: #f0fdf4; /* Verde navideño muy suave */
+    border: 2px solid #15803d;
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.contador-navidad .caja {
+    padding: 20px;
+    text-align: center;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #fef2f2, #fefce8);
+    border: 2px solid #eab308;
+}
+
+.dias-numero {
+    font-size: 1.4rem;
+    color: #991b1b;
+    margin: 0;
+}
